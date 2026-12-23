@@ -1,6 +1,7 @@
 package provider
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -1336,7 +1337,7 @@ func (p *GRPCProvider) importAndDeleteResourceV5(ctx context.Context, resourceTy
 	}
 
 	currentState := readResp.NewState
-	if currentState == nil || (len(currentState.Msgpack) == 0 && len(currentState.Json) == 0) {
+	if isNullState(currentState.GetMsgpack(), currentState.GetJson()) {
 		p.logger.Info("resource state is null, assuming already deleted", "id", id)
 		return nil
 	}
@@ -1491,7 +1492,7 @@ func (p *GRPCProvider) importAndDeleteResourceV6(ctx context.Context, resourceTy
 	}
 
 	currentState := readResp.NewState
-	if currentState == nil || (len(currentState.Msgpack) == 0 && len(currentState.Json) == 0) {
+	if isNullState(currentState.GetMsgpack(), currentState.GetJson()) {
 		p.logger.Info("resource state is null, assuming already deleted", "id", id)
 		return nil
 	}
@@ -1737,6 +1738,14 @@ func (p *GRPCProvider) mapToDynamicValueWithSchemaV6(m map[string]any, schema *t
 
 	p.logger.Debug("encoded config with msgpack", "msgpack_len", len(msgpackBytes))
 	return &tfplugin6.DynamicValue{Msgpack: msgpackBytes}, nil
+}
+
+// Providers report a missing resource as an encoded null, not as an empty value.
+func isNullState(msgpackValue, jsonValue []byte) bool {
+	if len(msgpackValue) > 0 {
+		return bytes.Equal(msgpackValue, []byte{0xc0})
+	}
+	return len(jsonValue) == 0 || bytes.Equal(bytes.TrimSpace(jsonValue), []byte("null"))
 }
 
 func nullDynamicValueV5() *tfplugin5.DynamicValue {
