@@ -1,0 +1,8 @@
+# Ignore everything by default
+*
+
+!go.mod
+!go.sum
+!cmd/
+!internal/
+!LICENSE

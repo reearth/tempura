@@ -1,0 +1,13 @@
+version: v2
+managed:
+  enabled: true
+plugins:
+  - remote: buf.build/protocolbuffers/go
+    out: internal/gen/tfplugin5
+    opt: paths=source_relative
+  - remote: buf.build/grpc/go
+    out: internal/gen/tfplugin5
+    opt: paths=source_relative
+inputs:
+  - git_repo: https://github.com/hashicorp/terraform-plugin-go.git
+    subdir: tfprotov5/internal/tfplugin5

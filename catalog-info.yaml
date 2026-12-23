@@ -1,0 +1,22 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: tempura
+  namespace: reearth
+  description: Extends Google Cloud PAM to any product with a Terraform provider
+  annotations:
+    github.com/project-slug: reearth/tempura
+  links:
+  - url: https://github.com/reearth/tempura
+    title: GitHub
+    icon: github
+  tags:
+  - go
+  - google-cloud
+  - pam
+  - security
+  - terraform
+spec:
+  type: service
+  lifecycle: production
+  owner: reearth/sre

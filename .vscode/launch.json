@@ -1,0 +1,30 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Application",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/cmd/tempura",
+      "args": [
+        "-config",
+        "config.yaml",
+        "-log-level",
+        "debug"
+      ],
+      "env": {},
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Test",
+      "type": "go",
+      "request": "launch",
+      "mode": "test",
+      "program": "${fileDirname}",
+      "args": [
+        "-test.v"
+      ]
+    },
+  ]
+}
